@@ -26,7 +26,7 @@ modules:
     sources:
       - type: git
         url: https://github.com/vpelss/biro-hero_flatpak.git
-        commit: 6389b6f1aaceb85933f5d26a327bf72585d6987d
+        commit: 0114372eff69c543b4e6a4da18fd1f970d53901c
 
   - name: portaudio
     buildsystem: cmake-ninja
