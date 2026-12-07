@@ -45,20 +45,18 @@ modules:
   - name: biro-hero
     buildsystem: simple
     build-commands:
-      #- make install PREFIX=${FLATPAK_DEST} WITHVOICECHAT=yes 
       - patch wwviaudio.c -i ${FLATPAK_DEST}/patches/biro-strlcpy-patch.txt
-      - install -Dm755 biro.sh ${FLATPAK_DEST}/biro.sh # x86_64 or aarch64 builds differ
-      - ${FLATPAK_DEST}/bin/biro.sh #make is handled in snis_build.sh
-      - install -Dm0644 share/applications/${FLATPAK_ID}.svg "${FLATPAK_DEST}/share/icons/hicolor/scalable/apps/${FLATPAK_ID}.svg"
-      - install -Dm0644 share/metainfo/${FLATPAK_ID}.metainfo.xml.template "${FLATPAK_DEST}/share/metainfo/${FLATPAK_ID}.metainfo.xml.template"
-      - install -Dm0644 share/applications/${FLATPAK_ID}.desktop "${FLATPAK_DEST}/share/applications/${FLATPAK_ID}.desktop"
-      - install -Dm755 snis.sh ${FLATPAK_DEST}/biro.sh
       - make install PREFIX=${FLATPAK_DEST}
+      #- install -Dm0644 share/applications/${FLATPAK_ID}.svg "${FLATPAK_DEST}/share/icons/hicolor/scalable/apps/${FLATPAK_ID}.svg"
+      #- install -Dm0644 share/metainfo/${FLATPAK_ID}.metainfo.xml.template "${FLATPAK_DEST}/share/metainfo/${FLATPAK_ID}.metainfo.xml.template"
+      #- install -Dm0644 share/applications/${FLATPAK_ID}.desktop "${FLATPAK_DEST}/share/applications/${FLATPAK_ID}.desktop"
+      - install -Dm755 snis.sh ${FLATPAK_DEST}/biro.sh
+
     sources:
       - type: script
         dest-filename: biro.sh
         commands:
-          - cd /app/bin
+          - cd /app
           - exec ./biro-hero
       - type: git
         url: https://github.com/smcameron/biro-hero.git
