@@ -29,7 +29,7 @@ finish-args:
 
 # delete uneeded files in flatpak image
 cleanup:
- # - '/patches'
+  - '/patches'
 
 # modules are first built in .flatpak-builder/build
 # all sources for a module are downloaded to the same shared area
