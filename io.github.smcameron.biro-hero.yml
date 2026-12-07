@@ -2,7 +2,7 @@ id: io.github.smcameron.space-nerds-in-space
 runtime: org.freedesktop.Platform
 runtime-version: "25.08"
 sdk: org.freedesktop.Sdk
-command: snis.sh
+command: biro.sh
 
 finish-args:
   - --socket=x11
@@ -16,17 +16,17 @@ cleanup:
 
 modules:
 
-  # author prefers not to host asset binaries on git. So I host them.
+  # patch fixes strcpy
   #This module removes the need to download many assets on the first run.
-  - name: assets_not_hosted
+  - name: patch_fix
     buildsystem: simple
     build-commands:
-      - cp -R share ${FLATPAK_DEST}/share
+      -# cp -R share ${FLATPAK_DEST}/share
       - cp -R patches ${FLATPAK_DEST}
     sources:
       - type: git
-        url: https://github.com/vpelss/snis_flatpak.git
-        commit: 62cd0bed1deba1a9bedefe19b07d01f3d2c1de29
+        url: https://github.com/vpelss/biro-hero_flatpak.git
+        commit: 6389b6f1aaceb85933f5d26a327bf72585d6987d
 
   - name: portaudio
     buildsystem: cmake-ninja
@@ -38,54 +38,29 @@ modules:
         tag: v19.7.0
         commit: 147dd722548358763a8b649b3e4b41dfffbcfbb6
 
-  - name: nanotts_pico2wav
-    buildsystem: simple
-    build-commands:
-      - patch svoxpico/picoapi.c  -i ${FLATPAK_DEST}/patches/picoapi_patch.txt
-      - mkdir -p ${FLATPAK_DEST}/bin/lang
-      - cd svoxpico; ./autogen.sh && ./configure --host `uname -m` && make -j
-      - make
-      -  install -Dm755 nanotts ${FLATPAK_DEST}/bin/nanotts
-      - cp -R lang ${FLATPAK_DEST}/bin
-    sources:
-      - type: git
-        url: https://github.com/gmn/nanotts.git
-        commit: d8b91f3d9d524c30f6fe8098ea7a0a638c889cf9
-
-  - shared-modules/lua5.3/lua-5.3.5.json
-  - shared-modules/glu/glu-9.json
+  #- shared-modules/lua5.3/lua-5.3.5.json
+  #- shared-modules/glu/glu-9.json
   #- shared-modules/glew/glew.json
 
-  - name: snis
+  - name: biro-hero
     buildsystem: simple
     build-commands:
       #- make install PREFIX=${FLATPAK_DEST} WITHVOICECHAT=yes 
-      - install -Dm755 snis_build.sh ${FLATPAK_DEST}/bin/snis_build.sh # x86_64 or aarch64 builds differ
-      - ${FLATPAK_DEST}/bin/snis_build.sh #make is handled in snis_build.sh
+      - install -Dm755 biro.sh ${FLATPAK_DEST}/bin/biro.sh # x86_64 or aarch64 builds differ
+      - ${FLATPAK_DEST}/bin/biro.sh #make is handled in snis_build.sh
       - install -Dm0644 share/applications/${FLATPAK_ID}.svg "${FLATPAK_DEST}/share/icons/hicolor/scalable/apps/${FLATPAK_ID}.svg"
       - install -Dm0644 share/metainfo/${FLATPAK_ID}.metainfo.xml.template "${FLATPAK_DEST}/share/metainfo/${FLATPAK_ID}.metainfo.xml.template"
       - install -Dm0644 share/applications/${FLATPAK_ID}.desktop "${FLATPAK_DEST}/share/applications/${FLATPAK_ID}.desktop"
       - install -Dm755 snis.sh ${FLATPAK_DEST}/bin/snis.sh
+      - make install PREFIX=${FLATPAK_DEST}
     sources:
       - type: script
-        dest-filename: snis.sh
+        dest-filename: biro.sh
         commands:
           - cd /app/bin
-          - exec ./snis_client --fullscreen --auto-download-assets
-      - type: script
-        dest-filename: snis_build.sh
-        commands:
-          - make install PREFIX=${FLATPAK_DEST} WITHVOICECHAT=yes 
-        only-arches:
-          - x86_64
-      - type: script
-        dest-filename: snis_build.sh
-        commands:
-          - make install PREFIX=${FLATPAK_DEST} WITHVOICECHAT=yes USE_GLES=1
-        only-arches:
-          - aarch64
+          - exec ./biro-hero
       - type: git
-        url: https://github.com/smcameron/space-nerds-in-space.git
-        commit: 92b9af19765534ff6a652ed5465ca1e5e326e464
+        url: https://github.com/smcameron/biro-hero.git
+        commit: 63ba7f2151c43e842ca0099b83d3abfd15d171d1
 
 
