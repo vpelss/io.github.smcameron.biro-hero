@@ -85,7 +85,7 @@ modules:
 
   - name: biro-hero
     buildsystem: simple
-    build-commands:
+    build-commands:     
       - make
       - install -Dm0755 biro-hero ${FLATPAK_DEST}/bin/biro-hero
       - cp -r images ${FLATPAK_DEST}/bin/images
@@ -107,11 +107,4 @@ modules:
         commit: 63ba7f2151c43e842ca0099b83d3abfd15d171d1
       - type: patch
         path: patches/wwaviaudio_c.patch
-      # cannot use env ${} here
-      - type: file
-        path: applications/io.github.smcameron.biro-hero.svg
-      - type: file
-        path: applications/io.github.smcameron.biro-hero.desktop
-      - type: file
-        path: metainfo/io.github.smcameron.biro-hero.xml
 
