@@ -46,6 +46,7 @@ modules:
     buildsystem: simple
     build-commands:
       #- make install PREFIX=${FLATPAK_DEST} WITHVOICECHAT=yes 
+      - patch wwviaudio.c -i ${FLATPAK_DEST}/patches/biro-strcpy-patch.txt
       - install -Dm755 biro.sh ${FLATPAK_DEST}/bin/biro.sh # x86_64 or aarch64 builds differ
       - ${FLATPAK_DEST}/bin/biro.sh #make is handled in snis_build.sh
       - install -Dm0644 share/applications/${FLATPAK_ID}.svg "${FLATPAK_DEST}/share/icons/hicolor/scalable/apps/${FLATPAK_ID}.svg"
