@@ -68,16 +68,13 @@ modules:
     buildsystem: simple
     build-commands:     
       #- ls -l -a
-      - patch wwviaudio.c  -i ${FLATPAK_DEST}/patches/wwaviaudio_c.patch
+      #- patch wwviaudio.c  -i ${FLATPAK_DEST}/patches/wwaviaudio_c.patch
       - make
       - install -Dm0755 biro-hero ${FLATPAK_DEST}/bin/biro-hero
       - cp -r images ${FLATPAK_DEST}/bin/images
       - cp -r sounds ${FLATPAK_DEST}/bin/sounds
       - install -Dm0644 level-items.txt ${FLATPAK_DEST}/bin/level-items.txt
       - install -Dm755 biro-hero.sh ${FLATPAK_DEST}/bin/biro-hero.sh
-      #- install -Dm0644 io.github.smcameron.biro-hero.svg "${FLATPAK_DEST}/share/icons/hicolor/scalable/apps/io.github.smcameron.biro-hero.svg"
-      #- install -Dm0644 io.github.smcameron.biro-hero.desktop "${FLATPAK_DEST}/share/applications/io.github.smcameron.biro-hero.desktop"
-      #- install -Dm0644 io.github.smcameron.biro-hero.xml "${FLATPAK_DEST}/share/metainfo/io.github.smcameron.biro-hero.xml"
     sources:
       - type: script
         dest-filename: biro-hero.sh
@@ -88,6 +85,6 @@ modules:
       - type: git
         url: https://github.com/smcameron/biro-hero.git
         commit: 63ba7f2151c43e842ca0099b83d3abfd15d171d1
-      #- type: patch
-       # path: patches/wwaviaudio_c.patch
+      - type: patch
+        path: patches/wwaviaudio_c.patch
 
