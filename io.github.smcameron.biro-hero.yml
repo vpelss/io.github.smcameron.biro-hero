@@ -13,7 +13,7 @@ id: io.github.smcameron.biro-hero
 # these are found at https://docs.flatpak.org/en/latest/available-runtimes.html
 runtime: org.freedesktop.Platform
 # https://gitlab.com/freedesktop-sdk/freedesktop-sdk/-/releases
-runtime-version: "25.08"
+runtime-version: "26.08"
 sdk: org.freedesktop.Sdk
 # this will be the exec file name and is in /app/bin in the flatpak image 
 #(note that on wsl2 if I built using "flatpak run org.flatpak.Builder" I will get coimmand not found error, so I use flatpak-builder)
@@ -44,25 +44,26 @@ modules:
       #- cp -r sounds ${FLATPAK_DEST}/bin/sounds
       #- install -Dm0644 level-items.txt ${FLATPAK_DEST}/bin/level-items.txt
       #- install -Dm755 biro-hero.sh ${FLATPAK_DEST}/bin/biro-hero.sh
-       - cp -R patches ${FLATPAK_DEST}
-      - install -Dm0644 io.github.smcameron.biro-hero.svg "${FLATPAK_DEST}/share/icons/hicolor/scalable/apps/io.github.smcameron.biro-hero.svg"
-      - install -Dm0644 io.github.smcameron.biro-hero.desktop "${FLATPAK_DEST}/share/applications/io.github.smcameron.biro-hero.desktop"
-      - install -Dm0644 io.github.smcameron.biro-hero.xml "${FLATPAK_DEST}/share/metainfo/io.github.smcameron.biro-hero.xml"
+      - cp -R patches ${FLATPAK_DEST}
+      #- install -Dm0644 io.github.smcameron.biro-hero.svg "${FLATPAK_DEST}/share/icons/hicolor/scalable/apps/io.github.smcameron.biro-hero.svg"
+      #- ls -a -l
+      - install -Dm0644 applications/io.github.smcameron.biro-hero.desktop "${FLATPAK_DEST}/share/applications/io.github.smcameron.biro-hero.desktop"
+      - install -Dm0644 applications/io.github.smcameron.biro-hero.svg "${FLATPAK_DEST}/share/applications/io.github.smcameron.biro-hero.svg"
+      - install -Dm0644 metainfo/io.github.smcameron.biro-hero.xml "${FLATPAK_DEST}/share/metainfo/io.github.smcameron.biro-hero.xml"
     sources:
         #dest: files
       - type: git
         url: https://github.com/vpelss/biro-hero_flatpak.git
         commit: 773ed5f500b08f7077d459170ed00af40a9957bc
-      - type: patch
-        path: patches/wwaviaudio_c.patch
+      #- type: patch
+       # path: patches/wwaviaudio_c.patch
       # cannot use env ${} here
-      - type: file
-        path: applications/io.github.smcameron.biro-hero.svg
-      - type: file
-        path: applications/io.github.smcameron.biro-hero.desktop
-      - type: file
-        path: metainfo/io.github.smcameron.biro-hero.xml
-
+      #- type: file
+       # path: applications/io.github.smcameron.biro-hero.svg
+      #- type: file
+       # path: applications/io.github.smcameron.biro-hero.desktop
+      #- type: file
+       # path: metainfo/io.github.smcameron.biro-hero.xml
 
   - name: portaudio
     buildsystem: cmake-ninja
@@ -86,15 +87,17 @@ modules:
   - name: biro-hero
     buildsystem: simple
     build-commands:     
+      #- ls -l -a
+      - patch wwviaudio.c  -i ${FLATPAK_DEST}/patches/wwaviaudio_c.patch
       - make
       - install -Dm0755 biro-hero ${FLATPAK_DEST}/bin/biro-hero
       - cp -r images ${FLATPAK_DEST}/bin/images
       - cp -r sounds ${FLATPAK_DEST}/bin/sounds
       - install -Dm0644 level-items.txt ${FLATPAK_DEST}/bin/level-items.txt
       - install -Dm755 biro-hero.sh ${FLATPAK_DEST}/bin/biro-hero.sh
-      - install -Dm0644 io.github.smcameron.biro-hero.svg "${FLATPAK_DEST}/share/icons/hicolor/scalable/apps/io.github.smcameron.biro-hero.svg"
-      - install -Dm0644 io.github.smcameron.biro-hero.desktop "${FLATPAK_DEST}/share/applications/io.github.smcameron.biro-hero.desktop"
-      - install -Dm0644 io.github.smcameron.biro-hero.xml "${FLATPAK_DEST}/share/metainfo/io.github.smcameron.biro-hero.xml"
+      #- install -Dm0644 io.github.smcameron.biro-hero.svg "${FLATPAK_DEST}/share/icons/hicolor/scalable/apps/io.github.smcameron.biro-hero.svg"
+      #- install -Dm0644 io.github.smcameron.biro-hero.desktop "${FLATPAK_DEST}/share/applications/io.github.smcameron.biro-hero.desktop"
+      #- install -Dm0644 io.github.smcameron.biro-hero.xml "${FLATPAK_DEST}/share/metainfo/io.github.smcameron.biro-hero.xml"
     sources:
       - type: script
         dest-filename: biro-hero.sh
@@ -105,6 +108,6 @@ modules:
       - type: git
         url: https://github.com/smcameron/biro-hero.git
         commit: 63ba7f2151c43e842ca0099b83d3abfd15d171d1
-      - type: patch
-        path: patches/wwaviaudio_c.patch
+      #- type: patch
+       # path: patches/wwaviaudio_c.patch
 
